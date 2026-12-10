@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Currency Converter</h1>
+  <p class="subtitle">Check live rates, set rate alerts, receive notifications and more.</p>
+
+  <div class="card">
+    <label for="amount">Amount</label>
+    <div class="row">
+      <button class="currency" id="fromBtn"><img id="fromFlag" alt=""><span id="fromCode">SGD</span><i class="arrow"></i></button>
+      <input id="amount" type="text" inputmode="decimal" value="1000.00" autocomplete="off">
+    </div>
+
+    <div class="divider">
+      <button id="swap" aria-label="Swap currencies">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 19V5M4.5 8.5 8 5l3.5 3.5"/>
+          <path d="M16 5v14M12.5 15.5 16 19l3.5-3.5"/>
+        </svg>
+      </button>
+    </div>
+
+    <label for="result">Converted Amount</label>
+    <div class="row">
+      <button class="currency" id="toBtn"><img id="toFlag" alt=""><span id="toCode">USD</span><i class="arrow"></i></button>
+      <input id="result" readonly>
+    </div>
+  </div>
+
+  <p class="gray">Indicative Exchange Rate</p>
+  <p id="rate">Loading...</p>
+
+  <a class="source" href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>
+
+  <!-- Currency search window -->
+  <dialog id="picker">
+    <input id="search" type="search" placeholder="Search currency (USD, euro...)" autocomplete="off">
+    <ul id="list"></ul>
+    <button id="close">Close</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

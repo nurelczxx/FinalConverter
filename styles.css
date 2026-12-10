@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+body {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 56px 20px 24px;
+  font-family: Roboto, Arial, sans-serif;
+  background: #f6f6f6;
+  min-height: 100vh;
+}
+/* soft blue glow at the top, like in the design */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 320px;
+  background: linear-gradient(#e6eaf8, #f6f6f6);
+  z-index: -1;
+}
+
+h1 { text-align: center; font-size: 26px; font-weight: 700; color: #1f2261; margin: 0 0 14px; }
+.subtitle { text-align: center; color: #888; font-size: 15px; line-height: 1.3; max-width: 290px; margin: 0 auto; }
+
+.card { background: white; border-radius: 22px; padding: 22px 20px; margin: 42px 0 28px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07); }
+label { display: block; color: #999; font-size: 15px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+
+img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #ececec; }
+.currency { display: flex; align-items: center; gap: 12px; border: none; background: none; padding: 0; font: inherit; font-size: 20px; font-weight: 500; color: #2a2b9b; cursor: pointer; }
+.arrow { width: 7px; height: 7px; border-right: 2px solid #999; border-bottom: 2px solid #999; transform: rotate(45deg); margin: -4px 0 0 -4px; }
+
+input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: none; border-radius: 8px; background: #efefef; font: inherit; font-size: 19px; font-weight: 500; color: #333; text-align: right; }
+input:focus { outline: 2px solid #2a2b9b; }
+
+/* line with the round swap button in the middle */
+.divider { position: relative; height: 44px; margin: 14px 0 12px; display: flex; justify-content: center; align-items: center; }
+.divider::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid #eee; }
+#swap { position: relative; width: 44px; height: 44px; border: none; border-radius: 50%; background: #26278d; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+.gray { color: #aaa; font-size: 16px; margin: 0 0 6px 4px; }
+#rate { font-size: 16px; font-weight: 500; color: #111; margin: 0 0 40px 4px; }
+.source { display: block; text-align: center; color: #aaa; font-size: 12px; }
+
+/* Currency search window */
+#picker { width: min(420px, 92vw); max-height: 80vh; border: none; border-radius: 16px; padding: 16px; font-family: inherit; }
+#picker[open] { display: flex; flex-direction: column; gap: 10px; }
+#picker::backdrop { background: rgba(0, 0, 0, 0.4); }
+#search { flex: none; text-align: left; font-size: 18px; font-weight: 400; padding: 12px; }
+#list { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+#list li { display: flex; align-items: center; gap: 12px; padding: 10px 6px; cursor: pointer; border-bottom: 1px solid #eee; }
+#list li:hover { background: #f3f3fb; }
+#list img { width: 28px; height: 28px; }
+#list b { color: #2a2b9b; }
+#list span { color: gray; font-size: 14px; }
+#close { padding: 10px; border: none; border-radius: 8px; background: #26278d; color: white; font-size: 16px; cursor: pointer; }
+
+@media (max-width: 360px) {
+  body { padding: 40px 14px 24px; }
+  h1 { font-size: 22px; }
+  .card { padding: 18px 14px; }
+  img { width: 40px; height: 40px; }
+  .currency { font-size: 17px; gap: 8px; }
+  input { font-size: 17px; }
+}
